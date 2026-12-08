@@ -1,0 +1,12 @@
+defaults:
+  - machine: default
+  - model: genmap_14b
+  - dataset: scannetpp_2v_512
+  - loss: overall_loss_weigh_pm_higher
+  - train_params: default
+  - distributed: default
+  - _self_
+
+output_dir: ${hydra:run.dir}
+root_data_dir: ${machine.root_data_dir}
+mapanything_dataset_metadata_dir: ${machine.mapanything_dataset_metadata_dir}

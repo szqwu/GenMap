@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genmap"
+version = "0.1.0"
+description = "Feed-forward 3D reconstruction with video generative priors"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "torchvision",
+    "einops",
+    "safetensors",
+    "peft",
+    "huggingface_hub",
+    "numpy",
+    "pillow",
+    "scipy",
+    "opencv-python-headless",
+    "trimesh",
+    "plyfile",
+    "pyyaml",
+    "orjson",
+    "hydra-core",
+    "omegaconf",
+    "tensorboard",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools.packages.find]
+where = ["./"]
+include = ["genmap", "genmap.*", "mapanything", "mapanything.*"]
+
+[tool.setuptools.package-data]
+genmap = ["assets/*.safetensors"]

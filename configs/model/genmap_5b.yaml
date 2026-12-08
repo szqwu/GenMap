@@ -1,0 +1,21 @@
+# GenMap on Wan2.2-TI2V-5B, fully fine-tuned. The Wan2.2 VAE downsamples by 16,
+# so images are upsampled 2x before encoding.
+model_config:
+  backbone: Wan2.2-TI2V-5B
+  num_layers: 30
+  dim: 3072
+  num_heads: 24
+  ffn_dim: 14336
+  in_dim: 48
+  vae_z_dim: 48
+  dense_head_taps: [5, 14, 21, 29]
+  token_mlp_hidden_mult: 4
+  input_upsample: 2
+  lora_rank: 0
+  gradient_checkpointing: true
+  # Directory of the pretrained Wan models (null: $GENMAP_MODEL_ROOT or ./models)
+  model_root: null
+# The model takes images in [0, 1]
+data_norm_type: identity
+# GenMap checkpoint to start from (local file or released model name)
+pretrained: null

@@ -1,0 +1,20 @@
+# GenMap on Wan2.1-T2V-1.3B, fully fine-tuned
+model_config:
+  backbone: Wan2.1-T2V-1.3B
+  num_layers: 30
+  dim: 1536
+  num_heads: 12
+  ffn_dim: 8960
+  in_dim: 16
+  vae_z_dim: 16
+  dense_head_taps: [5, 14, 21, 29]
+  token_mlp_hidden_mult: 4
+  input_upsample: 1
+  lora_rank: 0
+  gradient_checkpointing: true
+  # Directory of the pretrained Wan models (null: $GENMAP_MODEL_ROOT or ./models)
+  model_root: null
+# The model takes images in [0, 1]
+data_norm_type: identity
+# GenMap checkpoint to start from (local file or released model name)
+pretrained: null

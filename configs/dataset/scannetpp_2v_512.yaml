@@ -1,0 +1,20 @@
+# Two-view training on ScanNet++ v2 at 512x288
+defaults:
+  - default
+
+num_views: 2
+
+train:
+  variable_num_views: false
+
+# Train Resolution
+resolution_train: ${dataset.resolution_options.512_1_77_ar}
+
+# Validation Resolution
+resolution_val_scannetpp: ${dataset.resolution_options.512_1_77_ar}
+
+# Training Set (number of multi-view sets per epoch @ dataset)
+train_dataset: "+ 140_000 @ ${dataset.scannetpp_wai.train.dataset_str}"
+
+# Validation Set
+test_dataset: "+ 4_000 @ ${dataset.scannetpp_wai.val.dataset_str}"

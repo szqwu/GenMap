@@ -1,0 +1,4 @@
+# Root directory containing the datasets in WAI format
+root_data_dir: ???
+# Directory with the MapAnything dataset metadata (scene splits and view covisibility)
+mapanything_dataset_metadata_dir: ???
