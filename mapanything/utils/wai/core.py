@@ -139,7 +139,7 @@ def get_extrinsics(
             return np.array(frame["transform_matrix"]).reshape(4, 4)
         return frame["transform_matrix"]
     else:
-        # TODO: should not happen if we enable interpolation
+        # No pose stored for this frame
         return None
 
 

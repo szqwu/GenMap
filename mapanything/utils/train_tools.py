@@ -379,7 +379,7 @@ def init_distributed_mode(args):
         args.gpu = int(os.environ["LOCAL_RANK"])
     else:
         print("Not using distributed mode")
-        setup_for_distributed(is_master=True)  # hack
+        setup_for_distributed(is_master=True)
         args.distributed = False
         return
 
@@ -938,50 +938,3 @@ def adjust_learning_rate(
             raise ValueError(f"Schedule type {schedule_type} not implemented")
 
         param_group["lr"] = lr
-
-
-def debug_after_backward(
-    model,
-    check_missing_gradients=True,
-    check_gradient_mismatch=False,
-    target_size=(256, 256, 1, 1),
-    target_stride=(256, 1, 256, 256),
-):
-    """
-    Debugging function to check for gradient issues after backward pass.
-
-    This function performs two types of gradient debugging:
-    1. Gradient mismatch: Checks for parameters with specific gradient shapes and strides
-       that might indicate incorrect gradient computation.
-    2. Missing gradients: Identifies parameters that require gradients but didn't receive any.
-
-    Args:
-        model (torch.nn.Module): The model to check gradients for
-        check_missing_gradients (bool, optional): Whether to check for missing gradients. Defaults to True.
-        check_gradient_mismatch (bool, optional): Whether to check for gradient mismatches. Defaults to False.
-        target_size (tuple, optional): Target tensor size to check for gradient mismatch. Defaults to (256, 256, 1, 1).
-        target_stride (tuple, optional): Target tensor stride to check for gradient mismatch. Defaults to (256, 1, 256, 256).
-    """
-    # Debug for missing gradients
-    if check_missing_gradients:
-        missing_grad_params = []
-        for name, param in model.named_parameters():
-            if param.requires_grad and param.grad is None:
-                missing_grad_params.append(name)
-
-        if missing_grad_params:
-            print("Parameters requiring gradients but missing gradients:")
-            for name in missing_grad_params:
-                print(f"  - {name}")
-        else:
-            print("All parameters requiring gradients received gradients!")
-
-    # Debug for gradient mismatch
-    if check_gradient_mismatch:
-        for name, param in model.named_parameters():
-            grad = param.grad
-            if grad is None:
-                continue
-            if grad.size() == target_size and grad.stride() == target_stride:
-                print(f"Found parameter with incorrect gradient: '{name}'")
-                print(f"Gradient shape: {grad.size()}, strides: {grad.stride()}")

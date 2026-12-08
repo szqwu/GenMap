@@ -107,7 +107,7 @@ class BatchedRandomSampler:
             seed = self.epoch + 777
         rng = np.random.default_rng(seed=seed)
 
-        # Random indices (will restart from 0 if not drop_last)
+        # Random indices (wrap around to the start if not drop_last)
         sample_idxs = np.arange(self.total_size)
         rng.shuffle(sample_idxs)
 
@@ -208,7 +208,7 @@ class BatchedMultiFeatureRandomSampler:
             seed = self.epoch + 777
         rng = np.random.default_rng(seed=seed)
 
-        # Random indices (will restart from 0 if not drop_last)
+        # Random indices (wrap around to the start if not drop_last)
         sample_idxs = np.arange(self.total_size)
         rng.shuffle(sample_idxs)
 
