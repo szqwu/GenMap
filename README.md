@@ -34,10 +34,6 @@ conda activate genmap
 pip install -e .
 ```
 
-The repository contains the parts of the MapAnything training code that GenMap
-uses as the `mapanything` package, so install it in a separate environment from
-MapAnything.
-
 ## Backbone Weights
 
 GenMap needs the DiT and VAE weights of its Wan backbone. **They are downloaded
@@ -228,6 +224,7 @@ This project builds on
 [MapAnything](https://github.com/facebookresearch/map-anything),
 [Wan](https://github.com/Wan-Video/Wan2.1),
 [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio),
+[FrameCrafter](https://github.com/szqwu/FrameCrafter),
 [VGGT-Omega](https://github.com/facebookresearch/vggt-omega) and
 [DPT](https://github.com/isl-org/DPT). We thank the authors for releasing their code and models.
 The example scenes are from [DL3DV-10K](https://github.com/DL3DV-10K/Dataset).
