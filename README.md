@@ -1,14 +1,27 @@
 <div align="center">
 
-# GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors
+<img src="assets/genmap-wordmark.svg" width="285" alt="GenMap">
 
-[![Project Page](https://img.shields.io/badge/Project_Page-GenMap-4CAF50?style=flat&logo=googlechrome&logoColor=white)](https://gen-map.github.io/)
+<h3>Scaling Feed-Forward 3D Reconstruction with Video Generative Priors</h3>
+
+<a href="https://gen-map.github.io/genmap.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper (PDF)"></a>
+<a href="https://gen-map.github.io/"><img src="https://img.shields.io/badge/Project_Page-GenMap-007ec6" alt="Project Page"></a>
+<a href="https://huggingface.co/szqwu/GenMap"><img src="https://img.shields.io/badge/Models-555?logo=huggingface&amp;logoColor=FFD21E" alt="Models"></a>
+
+<p>
+  <a href="https://szqwu.github.io/">Qi&nbsp;Wu</a>&nbsp;&nbsp;<a href="https://tarashakhurana.github.io/">Tarasha&nbsp;Khurana<sup>*</sup></a>
+  &ensp;
+  <a href="https://www.cs.cmu.edu/~deva/">Deva&nbsp;Ramanan</a>&nbsp;&nbsp;<a href="https://www.khiemvuong.com/">Khiem&nbsp;Vuong</a>
+</p>
+
+<p>Carnegie Mellon University<br>
+<sub>* Work done at Carnegie Mellon University</sub></p>
 
 </div>
 
 ## News
 
-- **[2026-12]** Inference and training code released.
+- **[2026-12]** Inference, training code, and the 14B checkpoint released.
 
 ## Overview
 
@@ -56,7 +69,7 @@ downloaded automatically when the model is loaded by name. To download them
 manually into `ckpt/`:
 
 ```bash
-huggingface-cli download szqwu/GenMap genmap_14b.safetensors --local-dir ckpt
+hf download szqwu/GenMap genmap_14b.safetensors --local-dir ckpt
 ```
 
 and pass `--checkpoint ckpt/genmap_14b.safetensors` to the scripts below.
